@@ -78,4 +78,41 @@ class UtilSanitizeService extends AbstractService implements UtilSanitizeService
             ->createStringSanitizer()
             ->sanitize($value);
     }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @api
+     *
+     * @param array<mixed> $data
+     * @param array<string> $sanitizeKeys
+     * @param string $sanitizedValue
+     *
+     * @return array<mixed>
+     */
+    public function sanitizeArray(array $data, array $sanitizeKeys, string $sanitizedValue = '***'): array
+    {
+        return $this->getFactory()
+            ->createArraySanitizer($sanitizeKeys, $sanitizedValue)
+            ->sanitize($data);
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @api
+     *
+     * @param mixed $value
+     * @param string $key
+     * @param array<string> $sanitizeKeys
+     * @param string $sanitizedValue
+     *
+     * @return mixed
+     */
+    public function sanitizeArrayValue(mixed $value, string $key, array $sanitizeKeys, string $sanitizedValue = '***'): mixed
+    {
+        return $this->getFactory()
+            ->createArraySanitizer($sanitizeKeys, $sanitizedValue)
+            ->sanitizeValue($value, $key);
+    }
 }

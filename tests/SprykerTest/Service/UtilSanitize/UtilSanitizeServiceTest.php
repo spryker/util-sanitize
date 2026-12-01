@@ -37,6 +37,29 @@ class UtilSanitizeServiceTest extends Unit
         $this->assertSame('&lt;b&gt;&lt;/b&gt;', $escapedHtml);
     }
 
+    public function testSanitizeArrayMasksValuesOfMatchingKeysRecursively(): void
+    {
+        $utilSanitizeService = $this->createUtilSanitizeService();
+
+        $sanitizedData = $utilSanitizeService->sanitizeArray(
+            ['foo' => 'bar', 'nested' => [['password' => 'secret']], 'password' => 'secret'],
+            ['password'],
+        );
+
+        $this->assertSame(
+            ['foo' => 'bar', 'nested' => [['password' => '***']], 'password' => '***'],
+            $sanitizedData,
+        );
+    }
+
+    public function testSanitizeArrayValueMasksValueOnlyWhenKeyMatches(): void
+    {
+        $utilSanitizeService = $this->createUtilSanitizeService();
+
+        $this->assertSame('###', $utilSanitizeService->sanitizeArrayValue('secret', 'password', ['password'], '###'));
+        $this->assertSame('value', $utilSanitizeService->sanitizeArrayValue('value', 'name', ['password'], '###'));
+    }
+
     public function testSanitizeStringReturnsSanitizedString(): void
     {
         // Arrange

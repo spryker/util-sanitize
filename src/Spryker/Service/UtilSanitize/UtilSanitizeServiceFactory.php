@@ -9,6 +9,8 @@ namespace Spryker\Service\UtilSanitize;
 
 use Spryker\Service\Kernel\AbstractServiceFactory;
 use Spryker\Service\UtilSanitize\Model\ArrayFilter;
+use Spryker\Service\UtilSanitize\Model\ArraySanitizer;
+use Spryker\Service\UtilSanitize\Model\ArraySanitizerInterface;
 use Spryker\Service\UtilSanitize\Model\Html;
 use Spryker\Service\UtilSanitize\Model\StringSanitizer;
 use Spryker\Service\UtilSanitize\Model\StringSanitizerInterface;
@@ -32,6 +34,14 @@ class UtilSanitizeServiceFactory extends AbstractServiceFactory
     public function createArrayFilter()
     {
         return new ArrayFilter();
+    }
+
+    /**
+     * @param array<string> $sanitizeKeys
+     */
+    public function createArraySanitizer(array $sanitizeKeys, string $sanitizedValue): ArraySanitizerInterface
+    {
+        return new ArraySanitizer($sanitizeKeys, $sanitizedValue);
     }
 
     public function createStringSanitizer(): StringSanitizerInterface

@@ -60,4 +60,36 @@ interface UtilSanitizeServiceInterface
      * @return string
      */
     public function sanitizeString(string $value): string;
+
+    /**
+     * Specification:
+     *  - Recursively replaces values of the array whose keys match the given sanitize keys.
+     *  - Traverses nested associative and indexed arrays.
+     *  - Keys are compared strictly.
+     *
+     * @api
+     *
+     * @param array<mixed> $data
+     * @param array<string> $sanitizeKeys
+     * @param string $sanitizedValue
+     *
+     * @return array<mixed>
+     */
+    public function sanitizeArray(array $data, array $sanitizeKeys, string $sanitizedValue = '***'): array;
+
+    /**
+     * Specification:
+     *  - Returns the sanitized value if the given key matches one of the sanitize keys.
+     *  - Returns the value unchanged otherwise.
+     *
+     * @api
+     *
+     * @param mixed $value
+     * @param string $key
+     * @param array<string> $sanitizeKeys
+     * @param string $sanitizedValue
+     *
+     * @return mixed
+     */
+    public function sanitizeArrayValue(mixed $value, string $key, array $sanitizeKeys, string $sanitizedValue = '***'): mixed;
 }
